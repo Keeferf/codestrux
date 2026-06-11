@@ -10,25 +10,25 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 name = "codestrux_lib"
 
 [build-dependencies]
-tauri-build = { version = "2.5.6", features = [] }
+tauri-build = { version = "2.6.2", features = [] }
 
 [dependencies]
-tauri = { version = "2.10.3", features = [] }
-tauri-plugin-opener = "2.5.3"
+tauri = { version = "2.11.2", features = [] }
+tauri-plugin-opener = "2.5.4"
 tauri-plugin-shell = "2.3.5"
-tauri-plugin-store = "2.4.2"
+tauri-plugin-store = "2.4.3"
 
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.149"
-sysinfo = "0.38.4"
-wgpu = { version = "29.0.1", features = [] }
+serde_json = "1.0.150"
+sysinfo = "0.39.3"
+wgpu = { version = "29.0.3", features = [] }
 
-rusqlite = { version = "0.39.0", features = ["bundled"] }
+rusqlite = { version = "0.40.1", features = ["bundled"] }
 
 # Parallel chunked model file downloads from HuggingFace Hub.
 # http2 is intentionally absent — the download client forces HTTP/1.1
 # so each chunk gets its own TCP connection rather than being multiplexed.
-reqwest = { version = "0.13.2", default-features = false, features = [
+reqwest = { version = "0.13.4", default-features = false, features = [
   "rustls",
   "stream",
   "json",
@@ -37,7 +37,7 @@ reqwest = { version = "0.13.2", default-features = false, features = [
 # blocking disk writer via per-chunk mpsc channels.
 bytes = "1.11.1"
 futures-util = "0.3.32"
-tokio = { version = "1.52.0", features = [
+tokio = { version = "1.52.3", features = [
   "sync",
   "fs",
   "io-util",
